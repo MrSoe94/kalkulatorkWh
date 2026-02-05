@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Token Listrik PLN 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+        }
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-2xl mx-auto">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-blue-700">Kalkulator Token Listrik</h1>
+            <p class="text-gray-600">Update Data: Februari 2026</p>
+        </header>
+
+        <div class="card p-6">
+            <div class="space-y-4">
+                <!-- Input Nominal -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Nominal Pembelian (Rp)</label>
+                    <input type="number" id="nominal" placeholder="Contoh: 100000" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+                </div>
+
+                <!-- Pilih Golongan -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Golongan Daya</label>
+                    <select id="golongan" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        <optgroup label="Subsidi">
+                            <option value="415">450 VA (Subsidi) - Rp 415/kWh</option>
+                            <option value="605">900 VA (Subsidi) - Rp 605/kWh</option>
+                        </optgroup>
+                        <optgroup label="Rumah Tangga Non-Subsidi">
+                            <option value="1352">900 VA (Mampu/RTM) - Rp 1.352/kWh</option>
+                            <option value="1444.7" selected>1.300 VA - Rp 1.444,70/kWh</option>
+                            <option value="1444.7">2.200 VA - Rp 1.444,70/kWh</option>
+                            <option value="1699.53">3.500 VA - 5.500 VA - Rp 1.699,53/kWh</option>
+                            <option value="1699.53">6.600 VA ke atas - Rp 1.699,53/kWh</option>
+                        </optgroup>
+                        <optgroup label="Bisnis & Industri">
+                            <option value="1444.7">Bisnis (B1/B2) - Rp 1.444,70/kWh</option>
+                            <option value="1114.74">Industri (I3) - Rp 1.114,74/kWh</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- PPJ Wilayah -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Pajak Penerangan Jalan (PPJ) %</label>
+                    <select id="ppj" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        <option value="10">Kota Medan (10%)</option>
+                        <option value="2.4">DKI Jakarta (2.4%)</option>
+                        <option value="3">Jawa Barat / Banten (3%)</option>
+                        <option value="5">Jawa Tengah (5%)</option>
+                        <option value="8">Jawa Timur (8%)</option>
+                        <option value="10">Sumatera Utara / Luar Jawa (10%)</option>
+                    </select>
+                    <p class="text-xs text-gray-500 mt-1">*PPJ Kota Medan untuk rumah tangga adalah 10% sesuai peraturan daerah.</p>
+                </div>
+
+                <!-- Biaya Admin -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Biaya Admin (Rp)</label>
+                    <input type="number" id="admin" value="2500" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+                </div>
+
+                <button onclick="hitungKwh()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition shadow-lg">
+                    Hitung kWh
+                </button>
+            </div>
+
+            <!-- Hasil -->
+            <div id="hasil-container" class="hidden mt-8 pt-6 border-t border-gray-200">
+                <div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
+                    <h2 class="text-center text-gray-600 font-medium mb-2">Estimasi Listrik Yang Didapat:</h2>
+                    <div class="text-center text-5xl font-extrabold text-blue-800 mb-4">
+                        <span id="result-kwh">0</span> <span class="text-2xl font-normal">kWh</span>
+                    </div>
+                    
+                    <div class="space-y-2 text-sm text-gray-700">
+                        <div class="flex justify-between">
+                            <span>Nominal Token:</span>
+                            <span id="det-nominal" class="font-bold"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Biaya Admin:</span>
+                            <span id="det-admin" class="font-bold text-red-500"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Potongan PPJ:</span>
+                            <span id="det-ppj" class="font-bold text-red-500"></span>
+                        </div>
+                        <div class="flex justify-between pt-2 border-t border-blue-200">
+                            <span>Rupiah Bersih:</span>
+                            <span id="det-bersih" class="font-bold text-green-600"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Tarif per kWh:</span>
+                            <span id="det-tarif" class="font-bold"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-8 text-center text-gray-500 text-xs">
+            <p>&copy; 2026 Kalkulator Listrik Pintar. Data berdasarkan tarif PLN terbaru wilayah Medan & sekitarnya.</p>
+        </footer>
+    </div>
+
+    <script>
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+        }
+
+        function hitungKwh() {
+            const nominal = parseFloat(document.getElementById('nominal').value);
+            const tarif = parseFloat(document.getElementById('golongan').value);
+            const ppjPersen = parseFloat(document.getElementById('ppj').value);
+            const admin = parseFloat(document.getElementById('admin').value) || 0;
+
+            if (!nominal || nominal <= admin) {
+                alert("Masukkan nominal pembelian yang valid (harus lebih besar dari biaya admin).");
+                return;
+            }
+
+            // Rumus: 
+            // 1. Nominal Bayar - Admin = Nilai Token
+            // 2. Nilai Token / (1 + PPJ%) = Dasar Pengenaan Pajak (Rupiah Bersih untuk Listrik)
+            // 3. Nilai PPJ = Nilai Token - Dasar Pengenaan Pajak
+            
+            const nilaiToken = nominal - admin;
+            const rupiahBersih = nilaiToken / (1 + (ppjPersen / 100));
+            const nilaiPPJ = nilaiToken - rupiahBersih;
+            const totalKwh = rupiahBersih / tarif;
+
+            // Tampilkan Hasil
+            document.getElementById('hasil-container').classList.remove('hidden');
+            document.getElementById('result-kwh').innerText = totalKwh.toFixed(2);
+            document.getElementById('det-nominal').innerText = formatRupiah(nominal);
+            document.getElementById('det-admin').innerText = "-" + formatRupiah(admin);
+            document.getElementById('det-ppj').innerText = "-" + formatRupiah(nilaiPPJ);
+            document.getElementById('det-bersih').innerText = formatRupiah(rupiahBersih);
+            document.getElementById('det-tarif').innerText = "Rp " + tarif.toLocaleString('id-ID');
+
+            // Scroll ke hasil
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
